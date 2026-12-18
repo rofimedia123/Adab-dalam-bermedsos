@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Website edukasi interaktif adab & etika bermedia sosial: versi konten kreator dan netizen, dengan maskot Tedi dan simulasi cek sebelum posting.">
+<title>Adab & Etika Bermedia Sosial — Versi Kreator & Netizen</title>
+<style>:root{
+  --ink:#1d2b3a;
+  --ink-soft:#54708a;
+  --white:#ffffff;
+  --cream:#fff8e6;
+  --cream-deep:#fff3c4;
+  --yellow:#ffe27a;
+  --yellow-soft:#fff6cf;
+  --blue:#bfe9ff;
+  --blue-soft:#eaf8ff;
+  --sky:#63cdf5;
+  --green:#b9f3c9;
+  --green-soft:#eafff0;
+  --pink:#ffd1da;
+  --pink-soft:#fff0f3;
+  --red:#d94a62;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 5% 0%,#eaf8ff 0 13%,transparent 33%),
+    radial-gradient(circle at 100% 14%,#fff8e6 0 11%,transparent 34%),
+    var(--white);
+  font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4,p{margin-top:0}
+:focus-visible{outline:3px solid #2f9fd0;outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px 64px}
+
+/* header */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 0 18px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.logo{
+  width:54px;height:54px;flex:0 0 auto;border-radius:16px;border:3px solid var(--ink);
+  background:var(--yellow);display:grid;place-items:center;font-size:27px;
+  box-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg);
+}
+.kicker{margin:0;font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#5f7f96}
+h1{font-size:clamp(20px,2.6vw,27px);line-height:1.15;letter-spacing:-.025em;margin:2px 0 0}
+.top-badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.badge{
+  font-size:11.5px;font-weight:800;padding:6px 11px;border:2px solid var(--ink);
+  border-radius:999px;background:#fff;box-shadow:2px 2px 0 #dceef8;white-space:nowrap;
+}
+
+/* intro + role picker */
+.intro{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:26px;flex-wrap:wrap;
+  padding:22px 0 24px;border-top:3px dashed #e3eef5;margin-top:4px;
+}
+.intro-copy{flex:1 1 380px;min-width:0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;color:#2c6d8c;background:var(--blue-soft);
+  border:2px solid var(--ink);border-radius:999px;padding:4px 11px;box-shadow:2px 2px 0 var(--ink);
+}
+.eyebrow--cream{color:#8a6414;background:var(--cream-deep)}
+.intro-copy h2{font-size:clamp(23px,3vw,33px);letter-spacing:-.03em;line-height:1.15;margin:12px 0 6px}
+.intro-copy p{margin:0;max-width:54ch;color:var(--ink-soft);font-size:14px}
+.role-switch{display:flex;gap:14px;flex-wrap:wrap}
+.role-btn{
+  position:relative;display:flex;align-items:center;gap:11px;text-align:left;
+  min-width:232px;padding:12px 16px;background:#fff;border:3px solid var(--ink);
+  border-radius:18px;cursor:pointer;box-shadow:5px 5px 0 #dceef8;
+  transition:transform .15s,box-shadow .15s,background .15s;
+}
+.role-btn:hover{transform:translate(-1px,-2px);box-shadow:7px 7px 0 #dceef8;background:#fbfffe}
+.role-btn[aria-pressed="true"]{background:var(--yellow-soft);box-shadow:3px 3px 0 var(--ink);transform:translate(2px,2px)}
+.role-btn .role-ico{
+  width:46px;height:46px;flex:0 0 auto;display:grid;place-items:center;font-size:24px;
+  border:2px solid var(--ink);border-radius:14px;background:var(--blue);
+}
+.role-btn[aria-pressed="true"] .role-ico{background:var(--yellow)}
+.role-btn strong{display:block;font-size:14.5px;line-height:1.25}
+.role-btn small{display:block;font-size:11.5px;font-weight:600;color:#5f7f96;margin-top:1px}
+.role-btn .tick{
+  position:absolute;top:-10px;right:-8px;width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;font-weight:900;background:var(--green);
+  border:2px solid var(--ink);opacity:0;transform:scale(.5);transition:.15s;
+}
+.role-btn[aria-pressed="true"] .tick{opacity:1;transform:scale(1)}
+
+/* workspace */
+.workspace{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:26px;align-items:start;margin-top:4px}
+.chat-card{
+  background:#fff;border:3px solid var(--ink);border-radius:24px;overflow:hidden;
+  box-shadow:8px 8px 0 #d9eef9;display:flex;flex-direction:column;min-width:0;
+}
+.chat-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px;background:var(--blue-soft);border-bottom:3px solid var(--ink);
+}
+.chat-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;flex-wrap:wrap}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#22b573;box-shadow:0 0 0 4px #d7f5e5;flex:0 0 auto}
+.chat-sub{font-weight:600;color:#5f7f96;font-size:11.5px}
+.role-chip{
+  font-size:10.5px;font-weight:800;padding:5px 10px;border:2px solid var(--ink);
+  border-radius:999px;background:var(--yellow);white-space:nowrap;
+}
+
+/* mascot stage */
+.stage{
+  position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;
+  min-height:258px;padding:54px 18px 8px;overflow:hidden;
+  background:
+    radial-gradient(rgba(255,255,255,.85) 1.6px,transparent 1.7px) 0 0/20px 20px,
+    linear-gradient(180deg,#d9f2ff 0%,#c7ebff 58%,#f6e7bd 58%,#f9edcc 100%);
+  border-bottom:3px dashed #f0dfb4;
+}
+.cart-awning{
+  position:absolute;top:0;left:0;right:0;height:38px;z-index:2;
+  display:flex;align-items:center;justify-content:center;
+  background:repeating-linear-gradient(90deg,#3fa3ea 0 26px,#58b5f0 26px 52px);
+  border-bottom:3px solid var(--ink);
+}
+.cart-awning::before{content:"";position:absolute;top:5px;left:0;right:0;height:3px;background:rgba(255,255,255,.35)}
+.awning-sign{
+  display:inline-flex;align-items:center;gap:5px;background:var(--yellow);border:2px solid var(--ink);
+  border-radius:999px;padding:1px 12px;font-size:11.5px;font-weight:900;line-height:1.5;
+  letter-spacing:.01em;color:#5a3b12;transform:rotate(-2deg);box-shadow:2px 2px 0 var(--ink);white-space:nowrap;
+}
+.awning-sign::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff8e6;border:2px solid #8a5a2b}
+.awning-sign b{color:#b4460f;font-weight:900}
+.stage-plants{position:absolute;left:0;right:0;bottom:0;width:100%;height:66px;z-index:0;pointer-events:none}
+.stage-mascot{
+  width:158px;flex:0 0 auto;z-index:1;margin-bottom:-8px;
+  animation:bob 4.2s ease-in-out infinite;
+}
+.stage-mascot .mascot{display:block;width:100%;height:auto;filter:drop-shadow(0 7px 0 rgba(29,43,58,.06))}
+.stage-side{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding-bottom:22px;z-index:1}
+.sticker{
+  background:#fff;border:3px solid var(--ink);border-radius:20px 20px 20px 5px;
+  padding:9px 15px;font-size:32px;line-height:1.05;box-shadow:4px 4px 0 var(--pink);
+  transform:rotate(3deg);
+}
+.sticker.pop{animation:stickerPop .5s cubic-bezier(.2,1.5,.5,1)}
+.stage-caption{
+  margin:0;max-width:205px;text-align:right;font-size:11.5px;font-weight:700;line-height:1.4;
+  color:#6f5630;background:#fffdf5;border:2px dashed #e0c49a;border-radius:12px;padding:6px 10px;
+}
+
+/* chat bubbles */
+.chat-log{
+  padding:14px 16px 18px;display:flex;flex-direction:column;gap:10px;
+  max-height:360px;overflow-y:auto;background:#fff;scrollbar-width:thin;
+}
+.chat-log::-webkit-scrollbar{width:8px}
+.chat-log::-webkit-scrollbar-thumb{background:#d5e8f2;border-radius:99px}
+.msg{display:flex;gap:8px;max-width:93%;animation:pop .38s both cubic-bezier(.2,1.35,.45,1)}
+.msg--mascot,.msg--good{align-self:flex-start}
+.msg--bad{align-self:flex-end;max-width:88%}
+.msg--note{align-self:stretch;max-width:100%}
+.avatar{
+  flex:0 0 30px;width:30px;height:30px;margin-top:3px;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;font-weight:900;
+  background:var(--yellow);border:2px solid var(--ink);
+}
+.bubble{
+  background:var(--blue-soft);border:2px solid #c7e4f2;border-radius:15px 15px 15px 5px;
+  padding:8px 12px;min-width:0;
+}
+.msg--bad .bubble{background:var(--pink-soft);border-color:#ffc2ce;border-radius:15px 15px 5px 15px}
+.msg--good .bubble{background:var(--green-soft);border-color:#b9ecc7}
+.msg--note .bubble{background:var(--cream);border:2px dashed #ecd9a8;border-radius:13px}
+.msg-label{display:block;font-size:9.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#6d8ba1;margin-bottom:2px}
+.msg--bad .msg-label{color:#bd4054}
+.msg--good .msg-label{color:#1e8057}
+.msg--note .msg-label{color:#a27a1d}
+.bubble p{margin:0;font-size:13.5px;line-height:1.48;overflow-wrap:anywhere}
+.msg--bad .bubble p{color:#762b39}
+
+/* principle cards */
+.principles{min-width:0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.section-head h3{margin:0;font-size:clamp(18px,2vw,21px);letter-spacing:-.02em;line-height:1.25}
+.section-head h3 span{color:#2c7fa5}
+.counter{
+  font-size:11px;font-weight:800;background:var(--green);border:2px solid var(--ink);
+  border-radius:999px;padding:4px 10px;box-shadow:2px 2px 0 var(--ink);white-space:nowrap;
+}
+.section-hint{margin:6px 0 14px;font-size:12px;color:#70899b;font-weight:600}
+.card-grid{display:grid;gap:12px}
+.principle{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;
+  padding:12px 14px;background:#fff;border:3px solid var(--ink);border-radius:16px;
+  box-shadow:4px 4px 0 #e6f1f7;transition:transform .15s,box-shadow .15s,background .15s;
+  animation:pop .35s both cubic-bezier(.2,1.35,.45,1);
+}
+.principle:hover{transform:translateY(-2px);box-shadow:6px 6px 0 #e6f1f7;background:#fbfffe}
+.principle.is-active{background:var(--yellow-soft);box-shadow:2px 2px 0 var(--ink);transform:translate(2px,2px)}
+.p-icon{
+  flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;font-size:21px;
+  border:2px solid var(--ink);border-radius:13px;background:var(--blue);
+}
+.principle:nth-child(2) .p-icon{background:var(--yellow)}
+.principle:nth-child(3) .p-icon{background:var(--green)}
+.principle:nth-child(4) .p-icon{background:var(--pink)}
+.p-body{flex:1;min-width:0}
+.p-title{display:block;font-weight:800;font-size:13.8px;line-height:1.3}
+.p-blurb{display:block;font-size:11.8px;line-height:1.4;color:#5f7f96;margin-top:2px}
+.p-arrow{flex:0 0 auto;font-size:18px;font-weight:900;color:#a4bccb;transition:.15s}
+.principle:hover .p-arrow,.principle.is-active .p-arrow{color:var(--ink);transform:translateX(2px)}
+
+/* simulation */
+.sim{
+  margin-top:34px;background:var(--cream);border:3px solid var(--ink);border-radius:26px;
+  padding:22px;box-shadow:8px 8px 0 #ffeab7;
+}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.panel-head h3{margin:9px 0 4px;font-size:clamp(20px,2.6vw,26px);letter-spacing:-.025em;line-height:1.2}
+.panel-head p{margin:0;font-size:13px;color:#6b7f8f;max-width:56ch}
+.sim-badge{
+  font-size:11px;font-weight:800;background:#fff;border:2px solid var(--ink);
+  border-radius:999px;padding:6px 11px;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;
+}
+.sim-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:16px;align-items:start}
+.sim-list{display:grid;gap:10px;align-content:start}
+.sim-item{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;
+  padding:10px 12px;background:#fff;border:2.5px solid var(--ink);border-radius:14px;
+  box-shadow:3px 3px 0 #f0dfb4;transition:transform .15s,box-shadow .15s,background .15s;
+  animation:pop .35s both cubic-bezier(.2,1.35,.45,1);
+}
+.sim-item:hover{background:#fffdf5;transform:translateY(-1px);box-shadow:4px 5px 0 #f0dfb4}
+.sim-item.is-active{background:var(--yellow);box-shadow:1px 1px 0 var(--ink);transform:translate(2px,2px)}
+.sim-ico{
+  flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;font-size:18px;
+  border:2px solid #cfe6f2;border-radius:10px;background:var(--blue-soft);
+}
+.sim-cat{display:block;font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#93a9b8}
+.sim-title{display:block;font-size:13.2px;font-weight:700;line-height:1.3;margin-top:1px}
+.sim-result{
+  background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:16px;
+  box-shadow:4px 4px 0 #e8dcc0;display:grid;gap:12px;align-content:start;min-height:260px;
+}
+.sim-result.has-pop{animation:pop .4s cubic-bezier(.2,1.35,.45,1)}
+.sim-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  gap:4px;min-height:220px;border:2px dashed #d8e8f1;border-radius:12px;padding:18px;color:#70899b;
+}
+.sim-empty span{font-size:26px}
+.sim-empty strong{font-size:14px;color:var(--ink)}
+.sim-empty p{font-size:12px;margin:0;max-width:26ch}
+.sim-top{display:flex;align-items:center;gap:12px;min-width:0}
+.sim-mini{position:relative;flex:0 0 76px;width:76px;height:90px}
+.sim-mini svg{display:block;width:100%;height:100%}
+.sim-sticker{
+  position:absolute;top:-12px;right:-12px;z-index:2;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;font-size:16px;background:#fff;border:2px solid var(--ink);
+  box-shadow:2px 2px 0 var(--ink);
+}
+.verdict{
+  display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:900;letter-spacing:.06em;
+  text-transform:uppercase;padding:4px 9px;border:2px solid var(--ink);border-radius:999px;line-height:1.3;
+}
+.verdict--warn{background:var(--pink)}
+.verdict--good{background:var(--green)}
+.sim-top h4{margin:5px 0 0;font-size:15.5px;line-height:1.25}
+.sim-quote{
+  margin:0;padding:9px 12px;background:#f7fbfd;border-left:4px solid var(--sky);
+  border-radius:0 10px 10px 0;font-size:12.5px;font-style:italic;color:#38566b;
+}
+.sim-react{margin:0;font-size:12.8px;line-height:1.5}
+.sim-react strong{color:#2c7fa5}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.checks li{display:flex;align-items:flex-start;gap:8px;font-size:12.2px;line-height:1.4}
+.check-ico{
+  flex:0 0 19px;height:19px;margin-top:1px;border:2px solid var(--ink);border-radius:50%;
+  display:grid;place-items:center;font-size:10px;font-weight:900;
+}
+.check-ok .check-ico{background:var(--green)}
+.check-no .check-ico{background:var(--pink)}
+.do-this{background:var(--blue-soft);border:2px dashed #a8d8ef;border-radius:12px;padding:9px 12px;font-size:12.5px;line-height:1.45}
+.do-this b{display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#2f7fa5;margin-bottom:2px}
+
+/* footer + animation */
+.footer{
+  margin-top:40px;padding-top:18px;border-top:2px dashed #e3eef5;display:flex;
+  justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;color:#7b91a1;
+}
+.footer strong{color:var(--ink)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(6deg)}}
+@keyframes stickerPop{0%{transform:rotate(3deg) scale(.7)}60%{transform:rotate(-2deg) scale(1.08)}100%{transform:rotate(3deg) scale(1)}}
+
+/* mascot moods */
+.mascot .m-face{display:none}
+.mascot[data-mood="happy"] .f-happy,
+.mascot[data-mood="proud"] .f-proud,
+.mascot[data-mood="think"] .f-think,
+.mascot[data-mood="worry"] .f-worry,
+.mascot[data-mood="shock"] .f-shock,
+.mascot[data-mood="calm"] .f-calm{display:block}
+.mascot[data-mood="calm"] .m-eyes{display:none}
+.m-pupils{transform-box:fill-box;transform-origin:center;transition:transform .3s ease}
+.mascot[data-mood="think"] .m-pupils{transform:translate(-4px,-3px)}
+.mascot[data-mood="worry"] .m-pupils{transform:translateY(2px) scale(.86)}
+.mascot[data-mood="shock"] .m-pupils{transform:scale(.7)}
+.m-float{transform-box:fill-box;transform-origin:center;animation:floaty 3.6s ease-in-out infinite}
+.m-float--b{animation-delay:-1.2s;animation-duration:4.2s}
+.m-float--c{animation-delay:-2.1s;animation-duration:3.2s}
+
+/* responsive */
+@media (max-width:920px){
+  .workspace{grid-template-columns:1fr}
+  .chat-card{max-width:640px;width:100%;margin:0 auto}
+  .principles{max-width:640px;width:100%;margin:0 auto}
+  .chat-log{max-height:340px}
+  .sim-grid{grid-template-columns:1fr}
+  .sim-result{min-height:0}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px 44px}
+  .topbar{padding:14px 0 12px;align-items:flex-start}
+  .logo{width:46px;height:46px;border-radius:14px;font-size:22px}
+  .kicker{font-size:9.5px}
+  h1{font-size:19px}
+  .top-badges{display:none}
+  .intro{padding:16px 0 20px;gap:16px}
+  .intro-copy h2{font-size:24px}
+  .role-switch{width:100%;flex-direction:column;gap:10px}
+  .role-btn{width:100%;min-width:0;padding:10px 13px}
+  .stage{min-height:232px;padding:52px 13px 8px}
+  .stage-mascot{width:132px;margin-left:8px}
+  .stage-side{padding-bottom:14px;gap:8px}
+  .sticker{font-size:27px;padding:8px 12px}
+  .stage-caption{max-width:152px;font-size:10.5px;padding:5px 8px}
+  .awning-sign{font-size:10.5px;padding:0 10px}
+  .stage-plants{height:52px}
+  .chat-log{padding:12px 12px 16px;max-height:360px;gap:8px}
+  .msg{max-width:100%}
+  .msg--bad{max-width:94%}
+  .bubble{padding:7px 10px}
+  .bubble p{font-size:12.8px}
+  .chat-title{font-size:12.5px}
+  .role-chip{font-size:9.5px;padding:4px 8px}
+  .principle{padding:11px 12px;gap:10px}
+  .p-icon{flex-basis:40px;width:40px;height:40px;font-size:19px}
+  .p-title{font-size:13px}
+  .p-blurb{font-size:11px}
+  .sim{padding:15px;border-radius:20px;box-shadow:5px 5px 0 #ffeab7;margin-top:26px}
+  .sim-badge{display:none}
+  .panel-head{margin-bottom:12px}
+  .panel-head p{font-size:12.2px}
+  .sim-item{padding:9px 10px}
+  .sim-ico{flex-basis:32px;width:32px;height:32px;font-size:16px}
+  .sim-title{font-size:12.2px}
+  .sim-result{padding:13px;gap:10px}
+  .sim-top{gap:9px}
+  .sim-mini{flex-basis:64px;width:64px;height:76px}
+  .footer{margin-top:30px;font-size:10.8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+}</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">💬</div>
+      <div>
+        <p class="kicker">Kelas Etika Digital</p>
+        <h1>Adab &amp; Etika Bermedia Sosial</h1>
+      </div>
+    </div>
+    <div class="top-badges">
+      <span class="badge">🎓 Edukasi</span>
+      <span class="badge">🕹️ Interaktif</span>
+      <span class="badge">📱 Responsif</span>
+    </div>
+  </header>
+
+  <section class="intro" aria-labelledby="introTitle">
+    <div class="intro-copy">
+      <span class="eyebrow">✨ Satu halaman · dua peran</span>
+      <h2 id="introTitle">Pilih peranmu dulu, yuk!</h2>
+      <p>Jempol yang sama bisa jadi alat edukasi atau sumber masalah. Pilih peran, klik poin adabnya, lalu lihat contoh obrolan yang kurang tepat vs yang bijak.</p>
+    </div>
+    <div class="role-switch" role="group" aria-label="Pilih peran">
+      <button class="role-btn" type="button" data-role="creator" aria-pressed="true">
+        <span class="role-ico" aria-hidden="true">🎬</span>
+        <span><strong>Konten Kreator</strong><small>Bikin &amp; unggah konten</small></span>
+        <span class="tick" aria-hidden="true">✓</span>
+      </button>
+      <button class="role-btn" type="button" data-role="netizen" aria-pressed="false">
+        <span class="role-ico" aria-hidden="true">👀</span>
+        <span><strong>Netizen / Penonton</strong><small>Nonton, komentar &amp; share</small></span>
+        <span class="tick" aria-hidden="true">✓</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="workspace" aria-label="Ruang belajar adab">
+    <article class="chat-card" aria-label="Kotak obrolan interaktif dengan maskot Tedi">
+      <div class="chat-head">
+        <div class="chat-title"><span class="live-dot" aria-hidden="true"></span> Ruang Obrolan <span class="chat-sub">bareng Tedi</span></div>
+        <span class="role-chip" id="chatRole">Konten Kreator</span>
+      </div>
+
+      <div class="stage">
+        <div class="cart-awning" aria-hidden="true"><span class="awning-sign">Belajar Bareng <b>Tedi</b></span></div>
+        <svg class="stage-plants" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 70V40c20-9 36-3 48 10 8-18 28-24 44-14 8-17 26-22 40-12v46z" fill="#a9e7b4"/>
+          <path d="M400 70V36c-24-7-40 2-50 14-8-16-24-20-38-12v32z" fill="#8fdc9f"/>
+          <path d="M236 70V54c10-10 24-12 34-4 4-10 14-14 24-8v28z" fill="#b9efc2"/>
+        </svg>
+        <div class="stage-mascot" id="stageMascot"></div>
+        <div class="stage-side">
+          <div class="sticker" id="sticker" aria-hidden="true"><span id="stickerEmoji">💡</span></div>
+          <p class="stage-caption" id="stageCaption">Siap bantu kamu berpikir sebelum posting.</p>
+        </div>
+      </div>
+
+      <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Percakapan contoh"></div>
+    </article>
+
+    <section class="principles" aria-labelledby="principlesTitle">
+      <div class="section-head">
+        <h3 id="principlesTitle">Poin adab untuk <span id="roleName">Konten Kreator</span></h3>
+        <span class="counter" id="counter">4 poin</span>
+      </div>
+      <p class="section-hint">Klik satu kartu — ekspresi Tedi dan contoh obrolan langsung berubah.</p>
+      <div class="card-grid" id="cards"></div>
+    </section>
+  </section>
+
+  <section class="sim" aria-labelledby="simTitle">
+    <div class="panel-head">
+      <div>
+        <span class="eyebrow eyebrow--cream">🧪 Simulasi kilat</span>
+        <h3 id="simTitle">Cek sebelum posting / komentar</h3>
+        <p>Nemu situasi kayak di bawah? Klik contohnya, lihat reaksi Tedi, lalu baca saran tindakan terbaiknya.</p>
+      </div>
+      <span class="sim-badge">Uji naluri medsos-mu</span>
+    </div>
+    <div class="sim-grid">
+      <div class="sim-list" id="simList"></div>
+      <div class="sim-result" id="simResult" aria-live="polite">
+        <div class="sim-empty">
+          <span aria-hidden="true">👈</span>
+          <strong>Pilih satu situasi</strong>
+          <p>Reaksi maskot, emotikon, dan saran tindakan muncul di sini.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span><strong>Adab &amp; Etika Bermedia Sosial</strong> — versi Konten Kreator &amp; Netizen.</span>
+    <span>Maskot Tedi siap menemani belajar adab bermedia sosial. 100% offline, tanpa pelacakan.</span>
+  </footer>
+</div>
+
+<template id="mascotTpl">
+<svg class="mascot" data-mood="happy" viewBox="0 0 240 280" role="img" aria-label="Tedi, maskot kucing chibi yang ramah dan ekspresif">
+  <title>Tedi si maskot adab medsos</title>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- ikon positif mengambang -->
+    <g class="m-float-wrap" transform="translate(28 54) rotate(-12) scale(1)"><g class="m-float">
+      <path d="M0 10C-5 5-12 2-12-5a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 7-7 10-12 15z" fill="#ff8fa3" stroke="#1d2b3a" stroke-width="3.6"/>
+      <path d="M-6-4q1-3 4-3" fill="none" stroke="#fff" stroke-width="2.4" opacity=".8"/>
+    </g></g>
+
+    <g class="m-float-wrap" transform="translate(120 24) rotate(-8) scale(.8)"><g class="m-float m-float--b">
+      <path d="M0-11l3.2 7.6 8.2.8-6.2 5.5 1.8 8-7-4.3-7 4.3 1.8-8-6.2-5.5 8.2-.8z" fill="#ffe27a" stroke="#1d2b3a" stroke-width="3.8"/>
+    </g></g>
+
+    <g class="m-float-wrap" transform="translate(214 52) rotate(10) scale(.95)"><g class="m-float m-float--c">
+      <path d="M-7-1v8h-3a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h3zM-5-1l4-8c1.6 0 2.6 1.1 2.6 2.6V-4h4.8a1.8 1.8 0 0 1 1.8 2.2l-1 4.6a2 2 0 0 1-2 1.6H-5z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3.4"/>
+    </g></g>
+
+    <g class="m-float-wrap" transform="translate(25 204) rotate(-8) scale(.82)"><g class="m-float m-float--b">
+      <path d="M-12-10h24a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-10l-6 6v-6h-8a4 4 0 0 1-4-4v-10a4 4 0 0 1 4-4z" fill="#bfe9ff" stroke="#1d2b3a" stroke-width="4"/>
+      <circle cx="-6" cy="-1" r="2.1" fill="#1d2b3a"/>
+      <circle cx="0" cy="-1" r="2.1" fill="#1d2b3a"/>
+      <circle cx="6" cy="-1" r="2.1" fill="#1d2b3a"/>
+    </g></g>
+
+    <!-- lengan melambai (kiri) -->
+    <path d="M96 198c-18-4-36-14-48-30" fill="none" stroke="#1d2b3a" stroke-width="19"/>
+    <path d="M96 198c-18-4-36-14-48-30" fill="none" stroke="#5b63d3" stroke-width="13"/>
+    <circle cx="40" cy="154" r="13.5" fill="#5b63d3" stroke="#1d2b3a" stroke-width="5"/>
+    <g fill="#ffa3c8">
+      <ellipse cx="40" cy="158" rx="5" ry="3.8"/>
+      <circle cx="31" cy="147" r="2.6"/>
+      <circle cx="40" cy="143" r="2.6"/>
+      <circle cx="49" cy="147" r="2.6"/>
+    </g>
+
+    <!-- lengan kanan -->
+    <path d="M152 194c10 6 18 14 24 24" fill="none" stroke="#1d2b3a" stroke-width="19"/>
+    <path d="M152 194c10 6 18 14 24 24" fill="none" stroke="#5b63d3" stroke-width="13"/>
+    <circle cx="180" cy="220" r="11.5" fill="#5b63d3" stroke="#1d2b3a" stroke-width="5"/>
+    <ellipse cx="181" cy="222" rx="4" ry="3" fill="#ffa3c8"/>
+
+    <!-- ekor -->
+    <path d="M158 236c26 6 44-4 46-22 2-12-4-20-12-18" fill="none" stroke="#1d2b3a" stroke-width="20"/>
+    <path d="M158 236c26 6 44-4 46-22 2-12-4-20-12-18" fill="none" stroke="#5b63d3" stroke-width="14"/>
+
+    <!-- kaki -->
+    <ellipse cx="100" cy="262" rx="17" ry="12" fill="#5b63d3" stroke="#1d2b3a" stroke-width="5"/>
+    <ellipse cx="142" cy="262" rx="17" ry="12" fill="#5b63d3" stroke="#1d2b3a" stroke-width="5"/>
+    <ellipse cx="100" cy="264" rx="6" ry="4.2" fill="#ffa3c8"/>
+    <ellipse cx="142" cy="264" rx="6" ry="4.2" fill="#ffa3c8"/>
+
+    <!-- baju kuning -->
+    <path d="M82 252v-46c0-16 15-28 38-28s38 12 38 28v46z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="6"/>
+
+    <!-- telinga -->
+    <path d="M62 14L34 78l70-22z" fill="#5b63d3" stroke="#1d2b3a" stroke-width="6"/>
+    <path d="M64 34L47 68l41-13z" fill="#ffa3c8" stroke="#1d2b3a" stroke-width="4"/>
+    <path d="M178 14l28 64-70-22z" fill="#5b63d3" stroke="#1d2b3a" stroke-width="6"/>
+    <path d="M176 34l17 34-41-13z" fill="#ffa3c8" stroke="#1d2b3a" stroke-width="4"/>
+
+    <!-- kepala -->
+    <ellipse cx="120" cy="114" rx="74" ry="58" fill="#5b63d3" stroke="#1d2b3a" stroke-width="6"/>
+
+    <!-- moncong, kumis, pipi -->
+    <ellipse cx="120" cy="147" rx="32" ry="21" fill="#f1ecff"/>
+    <path d="M52 134L30 128M52 146L30 150M188 134l22-6M188 146l22 4" fill="none" stroke="#1d2b3a" stroke-width="3.5"/>
+    <ellipse cx="66" cy="142" rx="11" ry="7" fill="#ff8fb5" opacity=".5"/>
+    <ellipse cx="174" cy="142" rx="11" ry="7" fill="#ff8fb5" opacity=".5"/>
+
+    <!-- mata besar -->
+    <g class="m-eyes">
+      <ellipse cx="90" cy="114" rx="16.5" ry="19" fill="#ffffff" stroke="#1d2b3a" stroke-width="5"/>
+      <ellipse cx="150" cy="114" rx="16.5" ry="19" fill="#ffffff" stroke="#1d2b3a" stroke-width="5"/>
+      <g class="m-pupils">
+        <circle cx="92" cy="117" r="11.2" fill="#8a5630" stroke="#1d2b3a" stroke-width="3"/>
+        <circle cx="152" cy="117" r="11.2" fill="#8a5630" stroke="#1d2b3a" stroke-width="3"/>
+        <circle cx="93" cy="119" r="6" fill="#2e1c14"/>
+        <circle cx="153" cy="119" r="6" fill="#2e1c14"/>
+        <circle cx="88" cy="112" r="3.4" fill="#ffffff"/>
+        <circle cx="148" cy="112" r="3.4" fill="#ffffff"/>
+        <circle cx="97" cy="123" r="1.6" fill="#ffffff"/>
+        <circle cx="157" cy="123" r="1.6" fill="#ffffff"/>
+      </g>
+    </g>
+
+    <!-- hidung -->
+    <path d="M113 137q7-4 14 0l-5 7a2.4 2.4 0 0 1-4 0z" fill="#ff8fb5" stroke="#1d2b3a" stroke-width="3.2"/>
+
+    <!-- ekspresi: senang -->
+    <g class="m-face f-happy">
+      <path d="M120 148v3" fill="none" stroke="#1d2b3a" stroke-width="4"/>
+      <path d="M102 151q18 24 36 0z" fill="#7a2f4a" stroke="#1d2b3a" stroke-width="4.5"/>
+      <path d="M112 162q8 8 16 0" fill="#ff8fb5"/>
+      <path d="M106 153h28" fill="none" stroke="#fffdf5" stroke-width="3.6"/>
+    </g>
+
+    <!-- ekspresi: bangga -->
+    <g class="m-face f-proud">
+      <path d="M76 86q12-7 24-2M140 90q12-4 24 1" fill="none" stroke="#1d2b3a" stroke-width="4"/>
+      <path d="M120 148v4M120 152q-10 10-19 1M120 152q10 10 19 1" fill="none" stroke="#1d2b3a" stroke-width="4.5"/>
+      <path d="M102 153l4 6 4-5z" fill="#fffdf5" stroke="#1d2b3a" stroke-width="2.5"/>
+    </g>
+
+    <!-- ekspresi: mikir -->
+    <g class="m-face f-think">
+      <path d="M120 148v4M110 157q10 4 20 0" fill="none" stroke="#1d2b3a" stroke-width="4.5"/>
+    </g>
+
+    <!-- ekspresi: khawatir -->
+    <g class="m-face f-worry">
+      <path d="M76 94q13 3 21 9M164 94q-13 3-21 9" fill="none" stroke="#1d2b3a" stroke-width="4"/>
+      <path d="M105 157q5-6 10 0t10 0 10 0" fill="none" stroke="#1d2b3a" stroke-width="4.5"/>
+      <path d="M180 106c5 7 7 11 3 14s-10 3-12-1 0-7 9-13z" fill="#8ad8f2" stroke="#1d2b3a" stroke-width="3"/>
+    </g>
+
+    <!-- ekspresi: kaget -->
+    <g class="m-face f-shock">
+      <path d="M76 88q11-7 23-4M141 84q12-3 23 4" fill="none" stroke="#1d2b3a" stroke-width="4"/>
+      <ellipse cx="120" cy="158" rx="8" ry="10" fill="#7a2f4a" stroke="#1d2b3a" stroke-width="4.5"/>
+      <path d="M222 122v20" fill="none" stroke="#ef5b6e" stroke-width="6.5"/>
+      <circle cx="222" cy="152" r="4.2" fill="#ef5b6e"/>
+    </g>
+
+    <!-- ekspresi: tenang -->
+    <g class="m-face f-calm">
+      <path d="M74 114q16 12 32 0M134 114q16 12 32 0" fill="none" stroke="#1d2b3a" stroke-width="4.5"/>
+      <path d="M120 148v4M120 152q-9 8-17 1M120 152q9 8 17 1" fill="none" stroke="#1d2b3a" stroke-width="4.5"/>
+    </g>
+
+    <!-- kerah putih + dasi marun -->
+    <path d="M100 177l18 8-12 14zM140 177l-18 8 12 14z" fill="#fffdf5" stroke="#1d2b3a" stroke-width="4"/>
+    <path d="M114 189h12l3 8-9 5-9-5z" fill="#b23a5b" stroke="#1d2b3a" stroke-width="4"/>
+    <path d="M117 199h6l5 23-8 9-8-9 5-23z" fill="#b23a5b" stroke="#1d2b3a" stroke-width="4"/>
+  </g>
+</svg>
+</template>
+
+<script>(function(){
+  "use strict";
+
+  const ROLES = {
+    creator: {
+      short: "Konten Kreator",
+      sticker: "🎨",
+      caption: "Kreator baik = konten bermanfaat + jujur.",
+      greet: "Halo, Kreator! Aku Tedi, maskot pemandu adab medsos. Pilih satu poin di sebelah kanan, nanti aku kasih contoh yang kurang pas vs yang bijak.",
+      items: [
+        {
+          id: "edukasi", icon: "💡", mood: "proud", sticker: "🧠",
+          title: "Unggah konten bermanfaat & mengedukasi",
+          blurb: "Beri ilmu atau hiburan sehat, bukan cuma kejar views.",
+          caption: "Views naik itu bonus. Bermanfaat itu tujuan.",
+          bad: "“PRANK MAKAN SABUN!! Biar rame, yang penting viral.”",
+          good: "“Kenapa sabun bikin gelembung? Eksperimen sains 60 detik, aman dicoba di rumah.”",
+          note: "Konten bermanfaat bikin penonton pulang bawa ilmu atau senyum. Efek sampingnya: mereka balik lagi."
+        },
+        {
+          id: "jujur", icon: "📝", mood: "calm", sticker: "🤝",
+          title: "Jaga tutur kata & kejujuran judul/caption",
+          blurb: "Bahasa sopan, caption jujur, tanpa clickbait lebay.",
+          caption: "Judul jujur = kepercayaan jangka panjang.",
+          bad: "“RAHASIA!! DIJAMIN KAYA DALAM 1 HARI!!” — isinya cuma motivasi kosong.",
+          good: "“Cara nabung Rp50 ribu/bulan buat pelajar (realistis, tanpa janji manis).”",
+          note: "Judul menarik boleh, bohong jangan. Penonton yang merasa ditipu tidak akan balik lagi."
+        },
+        {
+          id: "karya", icon: "🎨", mood: "think", sticker: "🔒",
+          title: "Hargai karya & privasi orang lain",
+          blurb: "Minta izin, cantumkan kreator asli, jangan sebar data pribadi.",
+          caption: "Izin dulu, kredit kemudian. Murah, kok.",
+          bad: "“Repost video orang, hapus watermark, klaim punya sendiri.”",
+          good: "“Minta izin dulu, tag kreator asli, dan jangan tampilkan alamat atau nomor HP orang.”",
+          note: "Kredit bukan formalitas — itu bentuk terima kasih. Data pribadi orang bukan bahan konten."
+        },
+        {
+          id: "audiens", icon: "🤗", mood: "happy", sticker: "💌",
+          title: "Respons audiens secara sehat",
+          blurb: "Balas santun, terima kritik, blokir yang toxic.",
+          caption: "Kritik itu cermin. Hujatan itu sampah, buang.",
+          bad: "“Males jawab. Semua yang nanya aku blokir.”",
+          good: "“Terima kasih masukannya! Untuk pertanyaan serupa, aku pin komentar FAQ ya.”",
+          note: "Respons baik bikin komunitas sehat. Untuk komentar kasar: tidak perlu balas, cukup laporkan."
+        }
+      ]
+    },
+    netizen: {
+      short: "Netizen / Penonton",
+      sticker: "🍿",
+      caption: "Netizen cerdas = cek fakta + sopan.",
+      greet: "Hai, Netizen! Jempol kamu powerful, lho. Pilih satu poin di sebelah kanan biar komentar dan share-mu tetap aman, sopan, dan tidak gampang dibohongi.",
+      items: [
+        {
+          id: "hujat", icon: "🚫", mood: "worry", sticker: "😣",
+          title: "Tidak menghujat atau berkata kasar",
+          blurb: "Kritik boleh tajam, jangan sampai menyakiti.",
+          caption: "Kritik itu ide. Hujatan itu emosi.",
+          bad: "“Dasar idiot! Konten sampah begini kok berani upload?”",
+          good: "“Aku kurang setuju di bagian menit 3:00. Mungkin bisa dijelaskan lebih detail?”",
+          note: "Kritik spesifik lebih didengar daripada hujatan. Serang masalahnya, bukan orangnya."
+        },
+        {
+          id: "hina", icon: "🫶", mood: "calm", sticker: "🤝",
+          title: "Tidak saling menghina antarpengguna",
+          blurb: "Beda selera boleh, jangan nyerang orangnya.",
+          caption: "Selera beda itu normal. Saling hina itu bukan.",
+          bad: "“Fanbase A norak, fanbase B sok suci. Kalian sama aja.”",
+          good: "“Selera boleh beda. Yuk fokus ke karyanya, bukan nyerang penggemarnya.”",
+          note: "Perang komentar tidak bikin siapa pun menang. Rem percakapan, atau tinggalkan saja."
+        },
+        {
+          id: "hoax", icon: "🔎", mood: "think", sticker: "🕵️",
+          title: "Cek fakta sebelum share",
+          blurb: "Jangan mudah percaya & menyebar info viral tanpa sumber.",
+          caption: "Sumber jelas? Belum? Jangan share dulu.",
+          bad: "“BENCANA BESOK! VIRALKAN!!” — terima screenshot, langsung share ke 10 grup.",
+          good: "“Cek dulu: siapa sumbernya, kapan kejadiannya, ada bukti? Kalau ragu, tidak di-share.”",
+          note: "Rantai hoax paling gampang diputus di jempolmu. Cek dulu, baru share."
+        },
+        {
+          id: "komentar", icon: "💬", mood: "happy", sticker: "✨",
+          title: "Menjaga etika berkomentar",
+          blurb: "Relevan, sopan, tidak spam atau membocorkan data.",
+          caption: "Komentar ramah bikin ruang diskusi nyaman.",
+          bad: "“First! Mampir ya, jual follower murah. Pin WA aku: 08…”",
+          good: "“Menit 2:15 keren! Aku juga suka cara kamu jelasin pelan-pelan.”",
+          note: "Komentar oke itu sederhana: relevan, sopan, dan tidak menumpang promosi atau data pribadi."
+        }
+      ]
+    }
+  };
+
+  const SCENARIOS = [
+    {
+      category: "Info viral", icon: "📰", title: "Info bencana tanpa sumber", mood: "worry", sticker: "🕵️",
+      tone: "warn", verdict: "Tahan dulu",
+      quote: "“AWAS! BESOK AIR PDAM DICAMPUR ZAT BERBAHAYA… VIRALKAN!” (screenshot, tanpa nama media)",
+      reaction: "Waduh, ini belum jelas sumbernya. Kalau aku langsung share, panik bisa menyebar lebih cepat dari faktanya.",
+      checks: [
+        { ok: false, text: "Sumber? Screenshot tanpa nama media." },
+        { ok: false, text: "Tanggal dan bukti tidak jelas." },
+        { ok: true, text: "Cek situs resmi & media kredibel dulu." }
+      ],
+      action: "Buka situs resmi PDAM/BMKG atau media kredibel. Kalau tidak ditemukan, jangan sebar."
+    },
+    {
+      category: "Komentar", icon: "💢", title: "Komentar penuh hujatan", mood: "shock", sticker: "💢",
+      tone: "warn", verdict: "Jangan dibalas hujatan",
+      quote: "“Dasar idiot, konten gak mutu!! Dasar otak kosong!”",
+      reaction: "Kritiknya tenggelam gara-gara bahasanya nyerang. Tedi sedih, bukan marah.",
+      checks: [
+        { ok: false, text: "Isinya menyerang pribadi, bukan pendapat." },
+        { ok: true, text: "Kritik spesifik lebih mungkin didengar." },
+        { ok: true, text: "Emosi tinggi? Tunggu 10 menit atau laporkan." }
+      ],
+      action: "Tulis kritik spesifik, atau pilih diam + tekan laporkan/blokir kalau perlu."
+    },
+    {
+      category: "Ide konten", icon: "📚", title: "Ide konten edukatif", mood: "proud", sticker: "🏆",
+      tone: "good", verdict: "Aman & bermanfaat",
+      quote: "Ide: seri 60 detik “Kenali Hoax” + link sumber resmi di caption.",
+      reaction: "Nah, ini aku suka! Kontennya bikin orang mikir, bukan cuma ngejar views.",
+      checks: [
+        { ok: true, text: "Ada nilai edukasi yang jelas." },
+        { ok: true, text: "Judul jujur, tidak clickbait." },
+        { ok: true, text: "Sumber disebut di caption." }
+      ],
+      action: "Produksi, tulis caption jujur, dan cantumkan sumber referensinya."
+    },
+    {
+      category: "Caption", icon: "🎣", title: "Caption clickbait kosong", mood: "think", sticker: "🤨",
+      tone: "warn", verdict: "Perbaiki caption dulu",
+      quote: "“DETIK-DETIK TERAKHIR…” — ternyata isi videonya cuma jualan salep.",
+      reaction: "Judulnya janji drama, isinya jualan. Penonton bakal kecewa dan kabur.",
+      checks: [
+        { ok: false, text: "Judul tidak sesuai isi." },
+        { ok: false, text: "Janji berlebihan bikin kecewa." },
+        { ok: true, text: "Jujur di caption = kepercayaan jangka panjang." }
+      ],
+      action: "Tulis judul yang menggambarkan isi. Menarik boleh, bohong jangan."
+    }
+  ];
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const tpl = $("#mascotTpl");
+  const state = { role: "creator", active: null, sim: null };
+
+  function makeMascot(mood) {
+    const svg = tpl.content.querySelector("svg").cloneNode(true);
+    svg.dataset.mood = mood || "happy";
+    return svg;
+  }
+
+  function setMood(container, mood) {
+    const svg = container.querySelector("svg.mascot");
+    if (svg) svg.dataset.mood = mood;
+  }
+
+  function updateSticker(emoji, caption) {
+    const st = $("#sticker");
+    $("#stickerEmoji").textContent = emoji;
+    if (caption) $("#stageCaption").textContent = caption;
+    st.classList.remove("pop");
+    void st.offsetWidth;
+    st.classList.add("pop");
+  }
+
+  function buildMessage(m, i) {
+    const el = document.createElement("div");
+    el.className = "msg msg--" + m.type;
+    el.style.animationDelay = (i * 110) + "ms";
+    if (m.type === "mascot") {
+      el.innerHTML = '<span class="avatar" aria-hidden="true">T</span><div class="bubble"><span class="msg-label"></span><p></p></div>';
+    } else {
+      el.innerHTML = '<div class="bubble"><span class="msg-label"></span><p></p></div>';
+    }
+    el.querySelector(".msg-label").textContent = m.label;
+    el.querySelector("p").textContent = m.text;
+    return el;
+  }
+
+  function renderMessages(messages, mood, sticker, caption) {
+    const log = $("#chatLog");
+    log.innerHTML = "";
+    messages.forEach((m, i) => log.appendChild(buildMessage(m, i)));
+    log.scrollTop = 0;
+    setMood($("#stageMascot"), mood);
+    updateSticker(sticker, caption);
+  }
+
+  function renderGreeting() {
+    const role = ROLES[state.role];
+    renderMessages([
+      { type: "mascot", label: "Tedi", text: role.greet },
+      { type: "note", label: "💡 Cara pakai", text: "Klik salah satu kartu poin adab. Tedi akan tunjukkan contoh yang kurang pas, contoh bijak, dan catatan singkat." }
+    ], "happy", role.sticker, role.caption);
+  }
+
+  function renderCards() {
+    const role = ROLES[state.role];
+    $("#roleName").textContent = role.short;
+    $("#counter").textContent = role.items.length + " poin adab";
+    $("#cards").innerHTML = role.items.map(function (item, i) {
+      return '<button class="principle" type="button" data-id="' + item.id + '" aria-pressed="false" style="animation-delay:' + (i * 55) + 'ms">' +
+        '<span class="p-icon" aria-hidden="true">' + item.icon + '</span>' +
+        '<span class="p-body"><span class="p-title">' + item.title + '</span><span class="p-blurb">' + item.blurb + '</span></span>' +
+        '<span class="p-arrow" aria-hidden="true">→</span></button>';
+    }).join("");
+  }
+
+  function showItem(item) {
+    renderMessages([
+      { type: "mascot", label: "Tedi", text: 'Sip, kita bahas "' + item.title + '". Perhatikan dua contoh di bawah, ya!' },
+      { type: "bad", label: "✖ Contoh kurang tepat", text: item.bad },
+      { type: "good", label: "✔ Contoh bijak", text: item.good },
+      { type: "note", label: "💡 Catatan Tedi", text: item.note }
+    ], item.mood, item.sticker, item.caption);
+  }
+
+  function renderSim() {
+    $("#simList").innerHTML = SCENARIOS.map(function (s, i) {
+      return '<button class="sim-item" type="button" data-i="' + i + '" aria-pressed="false" style="animation-delay:' + (i * 55) + 'ms">' +
+        '<span class="sim-ico" aria-hidden="true">' + s.icon + '</span>' +
+        '<span><span class="sim-cat">' + s.category + '</span><span class="sim-title">' + s.title + '</span></span>' +
+        '</button>';
+    }).join("");
+  }
+
+  function showScenario(i) {
+    const s = SCENARIOS[i];
+    if (!s) return;
+    state.sim = i;
+    $$(".sim-item").forEach(function (b, idx) {
+      const on = idx === i;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    const res = $("#simResult");
+    const checks = s.checks.map(function (c) {
+      return '<li class="' + (c.ok ? "check-ok" : "check-no") + '"><span class="check-ico" aria-hidden="true">' + (c.ok ? "✓" : "!") + '</span><span>' + c.text + '</span></li>';
+    }).join("");
+    res.innerHTML =
+      '<div class="sim-top">' +
+        '<div class="sim-mini" id="simMini"><span class="sim-sticker" aria-hidden="true">' + s.sticker + '</span></div>' +
+        '<div><span class="verdict verdict--' + s.tone + '">' + (s.tone === "good" ? "✅" : "⚠️") + ' ' + s.verdict + '</span><h4>' + s.title + '</h4></div>' +
+      '</div>' +
+      '<blockquote class="sim-quote">' + s.quote + '</blockquote>' +
+      '<p class="sim-react"><strong>Tedi:</strong> ' + s.reaction + '</p>' +
+      '<ul class="checks">' + checks + '</ul>' +
+      '<div class="do-this"><b>Saran tindakan</b>' + s.action + '</div>';
+    $("#simMini").appendChild(makeMascot(s.mood));
+    res.classList.remove("has-pop");
+    void res.offsetWidth;
+    res.classList.add("has-pop");
+    if (window.matchMedia("(max-width: 920px)").matches) {
+      res.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  $$(".role-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const role = btn.dataset.role;
+      if (role === state.role) return;
+      state.role = role;
+      state.active = null;
+      $$(".role-btn").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      $("#chatRole").textContent = ROLES[role].short;
+      renderCards();
+      renderGreeting();
+    });
+  });
+
+  $("#cards").addEventListener("click", function (e) {
+    const btn = e.target.closest(".principle");
+    if (!btn) return;
+    const item = ROLES[state.role].items.find(function (x) { return x.id === btn.dataset.id; });
+    if (!item) return;
+    state.active = item.id;
+    $$("#cards .principle").forEach(function (b) {
+      const on = b === btn;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    showItem(item);
+  });
+
+  $("#simList").addEventListener("click", function (e) {
+    const btn = e.target.closest(".sim-item");
+    if (!btn) return;
+    showScenario(Number(btn.dataset.i));
+  });
+
+  $("#stageMascot").appendChild(makeMascot("happy"));
+  renderCards();
+  renderGreeting();
+  renderSim();
+})();</script>
+</body>
+</html>
